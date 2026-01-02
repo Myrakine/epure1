@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Épure par Néo - Parfums Naturels</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Georgia', serif;
+            background-color: #f5efe6;
+            color: #5a4a3a;
+            line-height: 1.6;
+        }
+        header {
+            background-color: #e8dcc8;
+            padding: 2rem 5%;
+            text-align: center;
+            border-bottom: 1px solid #d4c4ad;
+            position: relative;
+        }
+        .logo {
+            font-size: 3rem;
+            font-style: italic;
+            color: #5a4a3a;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+        .subtitle {
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #8a7a6a;
+        }
+        .cart-icon {
+            position: absolute;
+            top: 2rem;
+            right: 5%;
+            background-color: #5a4a3a;
+            color: #f5efe6;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: background-color 0.3s;
+        }
+        .cart-icon:hover {
+            background-color: #6a5a4a;
+        }
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #c97064;
+            color: white;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+        nav {
+            background-color: #f5efe6;
+            padding: 1rem 5%;
+            text-align: center;
+            border-bottom: 1px solid #e8dcc8;
+        }
+        nav a {
+            color: #5a4a3a;
+            text-decoration: none;
+            margin: 0 1.5rem;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #8a7a6a;
+        }
+        .hero {
+            padding: 4rem 5%;
+            text-align: center;
+            background: linear-gradient(135deg, #f5efe6 0%, #e8dcc8 100%);
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 300;
+            color: #5a4a3a;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            color: #6a5a4a;
+        }
+        .products {
+            padding: 4rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            font-weight: 300;
+            color: #5a4a3a;
+        }
+        .category {
+            margin-bottom: 4rem;
+        }
+        .category h3 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            font-weight: 400;
+            color: #5a4a3a;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        .product-card {
+            background: white;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid #e8dcc8;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(90, 74, 58, 0.1);
+        }
+        .product-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            margin-bottom: 1.5rem;
+            background: #f5efe6;
+        }
+        .product-name {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #5a4a3a;
+        }
+        .notes {
+            text-align: left;
+            margin: 1.5rem 0;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+        .note-item {
+            margin-bottom: 0.5rem;
+            color: #6a5a4a;
+        }
+        .note-label {
+            font-weight: 600;
+            color: #5a4a3a;
+        }
+        .size-selector {
+            margin: 1.5rem 0;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+        .size-option {
+            flex: 1;
+            padding: 0.8rem;
+            border: 2px solid #e8dcc8;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        .size-option:hover {
+            border-color: #5a4a3a;
+        }
+        .size-option.selected {
+            background-color: #5a4a3a;
+            color: white;
+            border-color: #5a4a3a;
+        }
+        .size-label {
+            display: block;
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+        .size-price {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 1rem;
+            background-color: #5a4a3a;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-family: 'Georgia', serif;
+            letter-spacing: 1px;
+            transition: background-color 0.3s;
+            margin-top: 1rem;
+        }
+        .add-to-cart-btn:hover {
+            background-color: #6a5a4a;
+        }
+        .add-to-cart-btn:disabled {
+            background-color: #d4c4ad;
+            cursor: not-allowed;
+        }
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        .cart-modal.active {
+            display: flex;
+        }
+        .cart-content {
+            background-color: white;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 2px solid #e8dcc8;
+        }
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e8dcc8;
+            padding-bottom: 1rem;
+        }
+        .cart-close {
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: #5a4a3a;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #e8dcc8;
+            gap: 1rem;
+        }
+        .cart-item-info {
+            flex: 1;
+        }
+        .cart-item-name {
+            font-weight: bold;
+            margin-bottom: 0.3rem;
+        }
+        .cart-item-size {
+            font-size: 0.9rem;
+            color: #6a5a4a;
+        }
+        .cart-item-price {
+            font-weight: bold;
+            color: #5a4a3a;
+        }
+        .cart-item-remove {
+            background-color: #c97064;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background-color 0.3s;
+        }
+        .cart-item-remove:hover {
+            background-color: #b05a4e;
+        }
+        .cart-total {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 2px solid #5a4a3a;
+            text-align: right;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        .cart-empty {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #8a7a6a;
+        }
+        .checkout-btn {
+            width: 100%;
+            padding: 1rem;
+            background-color: #5a4a3a;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-family: 'Georgia', serif;
+            letter-spacing: 1px;
+            margin-top: 1rem;
+            transition: background-color 0.3s;
+        }
+        .checkout-btn:hover {
+            background-color: #6a5a4a;
+        }
+        .contact-section {
+            background-color: #e8dcc8;
+            padding: 3rem 5%;
+            text-align: center;
+        }
+        .contact-section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            color: #5a4a3a;
+        }
+        .contact-info {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .contact-item {
+            margin: 1rem 0;
+            font-size: 1.1rem;
+            color: #5a4a3a;
+        }
+        .contact-item a {
+            color: #5a4a3a;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .contact-item a:hover {
+            color: #8a7a6a;
+        }
+        .eco-section {
+            background-color: #f5efe6;
+            padding: 3rem 5%;
+            text-align: center;
+        }
+        .eco-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+            color: #5a4a3a;
+        }
+        .eco-section p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1rem;
+            color: #6a5a4a;
+            line-height: 1.8;
+        }
+        footer {
+            background-color: #d4c4ad;
+            padding: 2rem 5%;
+            text-align: center;
+            color: #5a4a3a;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2rem;
+            }
+            .cart-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+            nav a {
+                display: block;
+                margin: 0.5rem 0;
+            }
+            .size-selector {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Épure</div>
+        <div class="subtitle">Par Néo</div>
+        <div class="cart-icon" onclick="toggleCart()">
+            🛒
+            <span class="cart-count" id="cartCount">0</span>
+        </div>
+    </header>
+
+    <nav>
+        <a href="#accueil">Accueil</a>
+        <a href="#femmes">Femmes</a>
+        <a href="#hommes">Hommes</a>
+        <a href="#valeurs">Nos Valeurs</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <section class="hero" id="accueil">
+        <h1>L'Essence de la Simplicité</h1>
+        <p>Découvrez nos parfums naturels et éco-responsables, créés pour sublimer votre authenticité sans artifice.</p>
+    </section>
+
+    <section class="products">
+        <h2 class="section-title">Notre Collection</h2>
+        <div class="category" id="femmes">
+            <h3>Collection Femmes</h3>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-image" style="background: #f5efe6; border: 1px solid #e8dcc8;"></div>
+                    <h4 class="product-name">Velours Blanc</h4>
+                    <p style="font-style: italic; color: #8a7a6a; margin-bottom: 1rem;">Nacré</p>
+                    <div class="notes">
+                        <div class="note-item"><span class="note-label">Note de tête :</span> Pêche blanche</div>
+                        <div class="note-item"><span class="note-label">Note de cœur :</span> Jasmin</div>
+                        <div class="note-item"><span class="note-label">Note de fond :</span> Musc blanc</div>
+                    </div>
+                    <div class="size-selector" id="size-velours">
+                        <div class="size-option" onclick="selectSize('velours', '30ml', 25, this)">
+                            <span class="size-label">30 ml</span>
+                            <span class="size-price">25€</span>
+                        </div>
+                        <div class="size-option" onclick="selectSize('velours', '100ml', 75, this)">
+                            <span class="size-label">100 ml</span>
+                            <span class="size-price">75€</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Velours Blanc', 'velours')" disabled id="btn-velours">
+                        Ajouter au panier
+                    </button>
+                </div>
+                <div class="product-card">
+                    <div class="product-image" style="background: #fcc8ea; border: 1px solid #e8dcc8;"></div>
+                    <h4 class="product-name">Douce Évasion</h4>
+                    <p style="font-style: italic; color: #8a7a6a; margin-bottom: 1rem;">Rose</p>
+                    <div class="notes">
+                        <div class="note-item"><span class="note-label">Note de tête :</span> Litchi</div>
+                        <div class="note-item"><span class="note-label">Note de cœur :</span> Rose</div>
+                        <div class="note-item"><span class="note-label">Note de fond :</span> Vanille</div>
+                    </div>
+                    <div class="size-selector" id="size-douce">
+                        <div class="size-option" onclick="selectSize('douce', '30ml', 25, this)">
+                            <span class="size-label">30 ml</span>
+                            <span class="size-price">25€</span>
+                        </div>
+                        <div class="size-option" onclick="selectSize('douce', '100ml', 75, this)">
+                            <span class="size-label">100 ml</span>
+                            <span class="size-price">75€</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Douce Évasion', 'douce')" disabled id="btn-douce">
+                        Ajouter au panier
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="category" id="hommes">
+            <h3>Collection Hommes</h3>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-image" style="background: #e8f4f8; border: 1px solid #e8dcc8;"></div>
+                    <h4 class="product-name">Esprit Libre</h4>
+                    <p style="font-style: italic; color: #8a7a6a; margin-bottom: 1rem;">Bleu clair</p>
+                    <div class="notes">
+                        <div class="note-item"><span class="note-label">Note de tête :</span> Pamplemousse</div>
+                        <div class="note-item"><span class="note-label">Note de cœur :</span> Feuille de géranium</div>
+                        <div class="note-item"><span class="note-label">Note de fond :</span> Patchouli</div>
+                    </div>
+                    <div class="size-selector" id="size-esprit">
+                        <div class="size-option" onclick="selectSize('esprit', '30ml', 25, this)">
+                            <span class="size-label">30 ml</span>
+                            <span class="size-price">25€</span>
+                        </div>
+                        <div class="size-option" onclick="selectSize('esprit', '100ml', 75, this)">
+                            <span class="size-label">100 ml</span>
+                            <span class="size-price">75€</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Esprit Libre', 'esprit')" disabled id="btn-esprit">
+                        Ajouter au panier
+                    </button>
+                </div>
+                <div class="product-card">
+                    <div class="product-image" style="background: #4a5258; border: 1px solid #e8dcc8;"></div>
+                    <h4 class="product-name">Noir Élégant</h4>
+                    <p style="font-style: italic; color: #8a7a6a; margin-bottom: 1rem;">Noir bleuté</p>
+                    <div class="notes">
+                        <div class="note-item"><span class="note-label">Note de tête :</span> Pomme</div>
+                        <div class="note-item"><span class="note-label">Note de cœur :</span> Vanille</div>
+                        <div class="note-item"><span class="note-label">Note de fond :</span> Fève tonka</div>
+                    </div>
+                    <div class="size-selector" id="size-noir">
+                        <div class="size-option" onclick="selectSize('noir', '30ml', 25, this)">
+                            <span class="size-label">30 ml</span>
+                            <span class="size-price">25€</span>
+                        </div>
+                        <div class="size-option" onclick="selectSize('noir', '100ml', 75, this)">
+                            <span class="size-label">100 ml</span>
+                            <span class="size-price">75€</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Noir Élégant', 'noir')" disabled id="btn-noir">
+                        Ajouter au panier
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="eco-section" id="valeurs">
+        <h2>Nos Valeurs Éco-Responsables</h2>
+        <p>Chez Épure, nous croyons en la beauté simple et authentique. Nos parfums sont conçus avec des ingrédients naturels, dans le respect de l'environnement. Nos flacons en verre recyclable et nos bouchons en bois naturel reflètent notre engagement pour une parfumerie durable et consciente.</p>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <h2>Contactez-nous</h2>
+        <div class="contact-info">
+            <div class="contact-item">📍 Rueil-Malmaison, France</div>
+            <div class="contact-item">📧 <a href="mailto:epurebyneo@gmail.com">epurebyneo@gmail.com</a></div>
+            <div class="contact-item">📱 Instagram: <a href="https://instagram.com/epureoff" target="_blank">@epureoff</a></div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Épure par Néo. Tous droits réservés.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.85rem;">Parfums naturels et éco-responsables - Paris</p>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Mon Panier</h2>
+                <span class="cart-close" onclick="toggleCart()">✕</span>
+            </div>
+            <div id="cartItems"></div>
+            <div id="cartTotal" style="display: none;">
+                <div class="cart-total">
+                    Total: <span id="totalAmount">0</span>€
+                </div>
+                <button class="checkout-btn" onclick="checkout()">Commander</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+        let selectedSizes = {};
+
+        function selectSize(productId, size, price, element) {
+            const sizeSelector = document.getElementById('size-' + productId);
+            const options = sizeSelector.querySelectorAll('.size-option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedSizes[productId] = { size, price };
+            document.getElementById('btn-' + productId).disabled = false;
+        }
+
+        function addToCart(productName, productId) {
+            if (!selectedSizes[productId]) {
+                alert('Veuillez sélectionner une contenance');
+                return;
+            }
+            const { size, price } = selectedSizes[productId];
+            cart.push({
+                id: Date.now(),
+                name: productName,
+                size: size,
+                price: price
+            });
+            updateCartUI();
+            const btn = document.getElementById('btn-' + productId);
+            const originalText = btn.textContent;
+            btn.textContent = '✓ Ajouté !';
+            setTimeout(() => {
+                btn.textContent = originalText;
+            }, 1500);
+        }
+
+        function removeFromCart(itemId) {
+            cart = cart.filter(item => item.id !== itemId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            const totalAmount = document.getElementById('totalAmount');
+            cartCount.textContent = cart.length;
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="cart-empty">Votre panier est vide</div>';
+                cartTotal.style.display = 'none';
+            } else {
+                let total = 0;
+                cartItems.innerHTML = cart.map(item => {
+                    total += item.price;
+                    return `
+                        <div class="cart-item">
+                            <div class="cart-item-info">
+                                <div class="cart-item-name">${item.name}</div>
+                                <div class="cart-item-size">${item.size}</div>
+                            </div>
+                            <div class="cart-item-price">${item.price}€</div>
+                            <button class="cart-item-remove" onclick="removeFromCart(${item.id})">✕</button>
+                        </div>
+                    `;
+                }).join('');
+                totalAmount.textContent = total;
+                cartTotal.style.display = 'block';
+            }
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            modal.classList.toggle('active');
+        }
+
+        function checkout() {
+            if (cart.length === 0) return;
+            alert('Commande envoyée ! (simulation)');
+        }
+    </script>
+</body>
+</html>
+
+
